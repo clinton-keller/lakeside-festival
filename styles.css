@@ -317,10 +317,6 @@
 
         @media (min-width: 800px) {
             padding: var(--space-md) var(--space-xl);
-
-            .header-content ul {
-                display: block;
-            }
         }
 
         .header-content {
@@ -340,6 +336,11 @@
                 li {
                     font-size: var(--font-size-small);
                 }
+
+                @media (min-width: 800px) {
+                    display: block;
+                }
+
             }
         }
     }
