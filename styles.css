@@ -183,6 +183,7 @@
         --line-height-body: 1.5;
 
         /* Spacing */
+        --space-xs: 0.2rem;
         --space-sm: 0.5rem;
         --space-md: 1rem;
         --space-lg: 1.5rem;
@@ -196,8 +197,9 @@
         --focus-width: 2px;
         --focus-offset: 2px;
 
-        /* Header Height */
+        /* Layout */
         --header-height: 84px;
+        --content-width: 600px;
     }
 
     /* Body */
@@ -219,23 +221,19 @@
     }
 
     h1 {
-        font-size: clamp(1.8rem, 4.5vw, var(--font-size-h1));
+        font-size: var(--font-size-h1);
         line-height: var(--line-height-tight);
     }
 
     h2,
     h3 {
-        margin-bottom: var(--space-sm);
-    }
-
-    h2 {
         font-size: var(--font-size-h2);
         line-height: var(--line-height-heading);
+        margin-bottom: var(--space-sm);
     }
 
     h3 {
         font-size: var(--font-size-h3);
-        line-height: var(--line-height-heading);
     }
 
     /* Paragraphs */
@@ -259,6 +257,12 @@
         outline-offset: var(--focus-offset);
     }
 
+    /* Desktop Header Height */
+    @media (min-width: 800px) {
+        :root {
+            --header-height: 104px;
+        }
+    }
 }
 
 /* LAYOUT */
@@ -273,10 +277,10 @@
         padding: var(--space-2xl) var(--space-md);
     }
 
-    main #cta {
+    #cta {
         display: flex;
         justify-content: center;
-        gap: 1rem;
+        gap: var(--space-md);
     }
 
     /* Desktop Section Spacing */
@@ -290,6 +294,17 @@
 /* COMPONENTS */
 @layer components {
 
+    /* Brand Typography */
+    header .brand-title {
+        display: flex;
+        gap: var(--space-xs);
+
+        span {
+            font-family: var(--font-body);
+            font-size: 0.44em;
+        }
+    }
+
     /* Header */
     header {
         box-sizing: border-box;
@@ -300,20 +315,23 @@
         background-color: var(--background);
         padding: var(--space-md);
 
+        @media (min-width: 800px) {
+            padding: var(--space-md) var(--space-xl);
+
+            .header-content ul {
+                display: block;
+            }
+        }
+
         .header-content {
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: var(--space-md);
 
             h1 {
                 display: flex;
                 flex-direction: column;
-                gap: 0.2rem;
-
-                span {
-                    font-family: var(--font-body);
-                    font-size: 0.44em;
-                }
+                gap: var(--space-xs);
             }
 
             ul {
@@ -352,14 +370,16 @@
 
         &[open] summary {
             position: fixed;
-            top: 0;
+            top: calc(var(--header-height) / 2);
             left: calc(min(80vw, 320px) - var(--space-md));
-            transform: translateX(-100%);
+            transform: translate(-100%, -50%);
             z-index: 1;
-            height: var(--header-height);
             align-items: center;
-        }
 
+            @media (min-width: 800px) {
+                left: calc(min(80vw, 320px) - var(--space-lg));
+            }
+        }
 
         &[open] summary span {
             font-size: 0;
@@ -371,7 +391,6 @@
             }
         }
     }
-
 
     nav {
         box-sizing: border-box;
@@ -392,13 +411,8 @@
                 line-height: var(--line-height-tight);
                 display: flex;
                 flex-direction: column;
-                gap: 0.2rem;
+                gap: var(--space-xs);
                 margin-bottom: 0;
-
-                span {
-                    font-family: var(--font-body);
-                    font-size: 0.44em;
-                }
             }
         }
 
@@ -414,14 +428,29 @@
             font-weight: 700;
             text-decoration: none;
 
-            &:hover {
+            &:hover,
+            &[aria-current="page"] {
                 color: var(--link-hover);
             }
 
             &[aria-current="page"] {
-                color: var(--link-hover);
                 text-decoration: underline;
             }
+        }
+    }
+
+
+    /* Feature Sections */
+    .feature-section {
+        --feature-spacing: var(--space-md);
+        text-align: center;
+
+        h2 {
+            margin-bottom: var(--feature-spacing);
+        }
+
+        p {
+            margin-bottom: 0;
         }
     }
 
@@ -449,34 +478,30 @@
         padding: var(--space-2xl) var(--space-md);
         background-color: var(--background);
 
+        @media (min-width: 800px) {
+            padding: var(--space-2xl) var(--space-xl);
+        }
+
         p {
             color: var(--subtext);
             margin: 0;
         }
     }
 
-    /* Desktop Header and Footer */
-    @media (min-width: 800px) {
-        :root {
-            --header-height: 104px;
-        }
+    form {
+        display: flex;
+        flex-direction: column;
 
-        header {
-            padding: var(--space-md) var(--space-xl);
-
-            .header-content ul {
-                display: block;
-            }
-        }
-
-        footer {
-            padding: var(--space-2xl) var(--space-xl);
+        input {
+            font-size: var(--font-size-body);
+            margin-bottom: var(--space-md);
         }
     }
 }
 
 /* UTILITIES */
 @layer utilities {
+
     .text-center {
         text-align: center;
     }
@@ -484,7 +509,7 @@
     .container {
         box-sizing: border-box;
         width: 100%;
-        max-width: 1200px;
+        max-width: var(--content-width);
         margin-inline: auto;
     }
 
@@ -528,7 +553,7 @@
         }
 
         main>section {
-            padding: 1rem;
+            padding: var(--space-sm);
         }
 
         a {
