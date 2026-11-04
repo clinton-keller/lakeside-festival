@@ -733,30 +733,77 @@
     /* Print Styles */
     @media print {
 
-        body,
-        header,
-        main,
-        footer {
-            background-color: #ffffff;
+        /* Base Styles */
+        * {
+            background: none;
         }
 
-        body,
-        a,
-        footer p {
+        body {
+            background: #ffffff;
             color: #000000;
+            text-align: left;
         }
 
+        /* Reset Header Positioning */
+        header {
+            position: static;
+            padding-inline: var(--space-sm);
+        }
+
+        /* Reset Section Heights */
+        header,
+        .hero,
+        .feature {
+            height: auto;
+        }
+
+        /* Hide Interactive Elements */
         nav,
         .mobile-menu,
-        .button {
+        .button,
+        .newsletter {
             display: none;
         }
 
-        main>section {
+        /* Adjust Section Spacing */
+        main>section,
+        .feature {
             padding: var(--space-sm);
         }
 
+        .features {
+            gap: 0;
+        }
+
+        /* Prevent Page Breaks */
+        .feature {
+            break-inside: avoid;
+        }
+
+        /* Left-Align Centered Content */
+        header .header-content {
+            position: static;
+            transform: none;
+        }
+
+        .feature {
+            justify-content: flex-start;
+        }
+
+        .feature a {
+            margin-inline: 0;
+            max-width: none;
+            padding: 0;
+        }
+
+        .feature,
+        .text-center {
+            text-align: left;
+        }
+
+        /* Link Styles */
         a {
+            color: #000000;
             text-decoration: underline;
         }
     }
