@@ -13,10 +13,8 @@
           <span aria-hidden="true">☰</span>
         </summary>
         <nav aria-label="Mobile navigation">
-          <div class="nav-header brand-title">
-            <h2>
-              Site Navigation <span aria-hidden="true">Explore Lakeside</span>
-            </h2>
+          <div class="nav-header">
+            <h2>Explore</h2>
           </div>
           <ul>
             <li><a href="index.html" aria-current="page">Home</a></li>
@@ -28,63 +26,113 @@
           </ul>
         </nav>
       </details>
-      <div class="header-content brand-title">
-        <h1>Lakeside <span>Music Festival</span></h1>
-        <ul>
-          <li>Chicago, IL</li>
-          <li>Lincoln Park</li>
-          <li>June 17&ndash;20, 2027</li>
-        </ul>
+      <div class="header-content">
+        <h1>LAKESIDE</h1>
       </div>
 
-      <a href="tickets.html" class="button">Get Tickets</a>
+      <a href="tickets.html" class="button">Tickets</a>
     </header>
     <main>
-      <section id="hero">
+      <section class="hero text-center">
         <h2>Sound on. World off.</h2>
+        <h3>Tickets on sale now!</h3>
         <p>Feel the beat and forget the rest.</p>
-        <a href="tickets.html" class="button">Get VIP</a>
-        <a href="lineup.html" class="button">View Lineup</a>
+        <div>
+          <a href="tickets.html" class="button">Get VIP</a>
+          <a href="lineup.html" class="button">View Lineup</a>
+        </div>
       </section>
-      <section id="about" class="feature-section">
+      <section class="about container text-center">
         <h2>What Is Lakeside Festival?</h2>
         <p>Four days of live music featuring top artists.</p>
       </section>
-      <section id="location" class="feature-section">
-        <h2>Where it all happens.</h2>
-        <p>In Chicago's Lincoln Park on the shores of Lake Michigan.</p>
+      <section class="features">
+        <h2 class="visually-hidden">Feature Highlights</h2>
+        <section class="feature location">
+          <a href="visit.html" class="container">
+            <h3>Where it all happens.</h3>
+            <p>In Chicago's Lincoln Park on the shores of Lake Michigan.</p>
+          </a>
+        </section>
+        <section class="feature lineup">
+          <a href="lineup.html" class="container">
+            <h3>One unforgettable weekend.</h3>
+            <p>
+              Featuring headliners, rising stars, and your next favorite artist.
+            </p>
+          </a>
+        </section>
+        <section class="feature tickets">
+          <a href="tickets.html" class="container">
+            <h3>More than just a ticket.</h3>
+            <p>
+              Premium VIP access, exclusive perks, and powerful experiences.
+            </p>
+          </a>
+        </section>
       </section>
-      <section id="tickets" class="feature-section">
-        <h2>More Than Just a Ticket.</h2>
-        <p>VIP access, exclusive perks, and powerful experiences.</p>
-      </section>
-      <section id="cta">
+
+      <section class="cta">
         <h2 class="visually-hidden">Let's Get Started</h2>
-        <section id="lineup" class="text-center">
+        <section class="text-center">
           <h3>Meet the Lineup</h3>
-          <p>Big names and rising stars.</p>
+          <p>Discover who's live.</p>
           <a href="lineup.html" class="button">View Artists</a>
         </section>
-        <section id="schedule" class="text-center">
-          <h3>Plan Your Weekend.</h3>
+        <section class="text-center">
+          <h3>Plan Your Weekend</h3>
           <p>Don't miss a moment.</p>
           <a href="schedule.html" class="button">View Schedule</a>
         </section>
       </section>
-      <section id="newsletter" class="container">
-        <h2>Stay in the Loop</h2>
-        <p>Get the latest lineup announcements, festival news, and updates.</p>
-
-        <form>
-          <label for="email">Email Address</label>
-          <input type="email" id="email" name="email" required />
-          <button type="submit" class="button">Subscribe</button>
-        </form>
-      </section>
     </main>
-    <footer>
+
+    <footer class="container">
       <h2 class="visually-hidden">Site Information</h2>
-      <p>For portfolio purposes only.</p>
+
+      <div class="footer-content">
+        <div class="footer-navigation">
+          <section>
+            <h3>Festival</h3>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="lineup.html">Lineup</a></li>
+              <li><a href="schedule.html">Schedule</a></li>
+              <li><a href="tickets.html">Tickets</a></li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="visit.html">Visit</a></li>
+              <li><a href="get-involved.html">Get Involved</a></li>
+            </ul>
+          </section>
+
+          <section>
+            <h3>Connect</h3>
+            <ul>
+              <li><a href="#">Instagram</a></li>
+              <li><a href="#">TikTok</a></li>
+              <li><a href="#">Facebook</a></li>
+              <li><a href="#">YouTube</a></li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="newsletter">
+          <h3>Be the first to know</h3>
+          <form>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required />
+            <button type="submit" class="button">Subscribe</button>
+          </form>
+        </section>
+      </div>
+      <div class="footer-bottom">
+        <p>For portfolio purposes only.</p>
+      </div>
     </footer>
   </body>
 </html>
