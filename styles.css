@@ -759,6 +759,10 @@
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
         gap: var(--space-lg);
+
+        >.artist-container:nth-child(-n + 3) {
+            grid-column: 1 / -1;
+        }
     }
 
     /* Query Container */
@@ -779,7 +783,7 @@
 
         img {
             display: block;
-            aspect-ratio: 4 / 3;
+            aspect-ratio: 3 / 2;
             object-fit: cover;
         }
 
@@ -789,7 +793,7 @@
             align-items: flex-start;
             justify-content: center;
             gap: var(--space-md);
-            padding: var(--space-xl) 0;
+            padding: var(--space-xl) var(--space-md);
             min-width: 0;
 
             h3,
@@ -807,7 +811,7 @@
 
                 img {
                     width: 50%;
-                    aspect-ratio: auto;
+                    aspect-ratio: 4 / 3;
                 }
 
                 .artist-info {
