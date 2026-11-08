@@ -153,6 +153,7 @@
     /* ROOT VARIABLES */
     :root {
         /* Base Colors */
+        --primary: #b8f34a;
         --background: #000;
         --surface: #000;
         --text: #ffffff;
@@ -165,14 +166,14 @@
         --accent-coral: #ff5448;
 
         /* Buttons and Links */
-        --button: #b8f34a;
+        --button: var(--primary);
         --button-hover: #a3dc36;
         --button-text: #000;
         --link: #ffffff;
-        --link-hover: #b8f34a;
+        --link-hover: var(--primary);
 
         /* Borders and Focus */
-        --border: #b8f34a;
+        --border: var(--primary);
         --focus: #ffffff;
 
         /* Font Families */
@@ -837,6 +838,88 @@
                     flex: 1;
                     padding: var(--space-xl);
                 }
+            }
+        }
+    }
+
+    /* Schedule Grid */
+    #schedule {
+        scroll-margin-top: var(--header-height);
+    }
+
+    .schedule-grid {
+        display: grid;
+        gap: var(--space-md);
+
+        @media (min-width: 864px) {
+            grid-template-columns: subgrid;
+            column-gap: var(--space-sm);
+            row-gap: 0;
+        }
+    }
+
+    .schedule-headings {
+        display: none;
+
+        font-family: var(--font-heading);
+        text-transform: uppercase;
+
+        @media (min-width: 864px) {
+            display: grid;
+            grid-template-columns: subgrid;
+            gap: var(--space-sm);
+            padding: var(--space-md);
+            background-color: var(--primary);
+            color: var(--text-dark);
+        }
+    }
+
+    .schedule-item {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+        padding: var(--space-md);
+        background-color: #181818;
+
+        .schedule-time {
+            color: var(--primary);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        h3,
+        p {
+            margin-bottom: 0;
+        }
+
+        @media (min-width: 864px) {
+            grid-template-columns: subgrid;
+            align-items: center;
+            grid-column: 1 / -1;
+        }
+    }
+
+    .schedule {
+        @media (min-width: 864px) {
+            display: grid;
+            grid-template-columns:
+                minmax(0, 1.5fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.5fr);
+            column-gap: var(--space-sm);
+
+            >h2,
+            .schedule-headings,
+            .schedule-grid {
+                grid-column: 1 / -1;
+            }
+
+            .schedule-headings,
+            .schedule-item {
+                padding: 0;
+            }
+
+            .schedule-headings>*,
+            .schedule-item>* {
+                padding: var(--space-md);
             }
         }
     }
