@@ -598,6 +598,10 @@
         background-position: center;
         background-repeat: no-repeat;
 
+        @media (min-width: 800px) {
+            min-height: 100dvh;
+        }
+
         a {
             --content-width: 400px;
             padding: var(--space-lg);
@@ -800,6 +804,72 @@
             h3,
             p {
                 margin-bottom: 0;
+            }
+        }
+    }
+
+
+    /* Artist Names */
+    .artist-more {
+        --content-width: 840px;
+    }
+
+    .artist-list {
+        display: grid;
+        gap: var(--space-sm);
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-md);
+            padding-block: var(--space-sm);
+            border-bottom: 1px solid var(--subtext);
+        }
+
+        .artist-name {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            line-height: var(--line-height-heading);
+            text-transform: uppercase;
+        }
+
+        .artist-genre {
+            color: var(--subtext);
+            font-size: var(--font-size-small);
+            text-align: right;
+        }
+
+        @media (min-width: 600px) {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+
+            li {
+                position: relative;
+                flex: 1 1 max-content;
+                justify-content: center;
+                padding: 0;
+                border: none;
+
+                &:not(:nth-child(4)):not(:nth-child(7)):not(:nth-child(10)):not(:last-child)::after {
+                    content: "•";
+                    position: absolute;
+                    top: 50%;
+                    left: calc(100% + var(--space-xs) / 2);
+                    transform: translate(-50%, -50%);
+                    color: var(--accent-coral);
+                    font-size: 1rem;
+                }
+            }
+
+            .artist-name {
+                font-size: clamp(1.5rem, 4vw, var(--font-size-h3));
+                white-space: nowrap;
+            }
+
+            .artist-genre {
+                display: none;
             }
         }
     }
