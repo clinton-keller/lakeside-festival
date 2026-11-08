@@ -921,7 +921,7 @@
         display: grid;
         gap: var(--space-md);
 
-        @media (min-width: 864px) {
+        @media (min-width: 800px) {
             grid-template-columns: subgrid;
             column-gap: var(--space-sm);
             row-gap: 0;
@@ -934,7 +934,7 @@
         font-family: var(--font-heading);
         text-transform: uppercase;
 
-        @media (min-width: 864px) {
+        @media (min-width: 800px) {
             display: grid;
             grid-template-columns: subgrid;
             gap: var(--space-sm);
@@ -962,7 +962,7 @@
             margin-bottom: 0;
         }
 
-        @media (min-width: 864px) {
+        @media (min-width: 800px) {
             grid-template-columns: subgrid;
             align-items: center;
             grid-column: 1 / -1;
@@ -970,10 +970,10 @@
     }
 
     .schedule {
-        @media (min-width: 864px) {
+        @media (min-width: 800px) {
             display: grid;
             grid-template-columns:
-                minmax(0, 1.5fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.5fr);
+                max-content minmax(min-content, max-content) minmax(min-content, max-content) minmax(min-content, max-content);
             column-gap: var(--space-sm);
 
             >h2,
