@@ -896,12 +896,14 @@
     /* Media Query Fallback */
     @supports not (container-type: inline-size) {
         @media (min-width: 864px) {
-            .artist-featured .artist-card {
+
+            .artist-featured .artist-card,
+            .artist-lineup .artist-container:nth-child(-n + 3) .artist-card {
                 flex-direction: row;
 
                 img {
                     width: 50%;
-                    aspect-ratio: auto;
+                    aspect-ratio: 4 / 3;
                 }
 
                 .artist-info {
@@ -975,6 +977,7 @@
             grid-template-columns:
                 max-content minmax(min-content, max-content) minmax(min-content, max-content) minmax(min-content, max-content);
             column-gap: var(--space-sm);
+            justify-content: center;
 
             >h2,
             .schedule-headings,
