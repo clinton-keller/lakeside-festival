@@ -283,7 +283,7 @@
     h2,
     h3 {
         line-height: var(--line-height-heading);
-        margin-bottom: var(--space-sm);
+        margin-block-end: var(--space-sm);
     }
 
     h2 {
@@ -296,7 +296,7 @@
 
     /* Paragraphs */
     p {
-        margin-bottom: var(--space-md);
+        margin-block-end: var(--space-md);
         text-wrap: pretty;
     }
 
@@ -334,10 +334,12 @@
 
     main>section,
     .feature-card {
-        padding: var(--space-2xl) var(--space-md);
+        padding-block: var(--space-2xl);
+        padding-inline: var(--space-md);
 
         @media (min-width: 800px) {
-            padding: var(--space-3xl) var(--space-xl);
+            padding-block: var(--space-3xl);
+            padding-inline: var(--space-xl);
         }
     }
 
@@ -346,7 +348,8 @@
         flex-wrap: wrap;
         justify-content: center;
         gap: var(--space-xl);
-        padding: var(--space-xl) var(--space-lg);
+        padding-block: var(--space-xl);
+        padding-inline: var(--space-lg);
 
         .promo-card {
             flex: 0 1 auto;
@@ -406,7 +409,8 @@
         z-index: 1;
 
         @media (min-width: 800px) {
-            padding: var(--space-md) var(--space-xl);
+            padding-block: var(--space-md);
+            padding-inline: var(--space-xl);
         }
 
         .header-content {
@@ -484,13 +488,14 @@
 
                 .nav-header {
                     height: var(--header-height);
-                    padding: var(--space-md) var(--space-lg);
+                    padding-block: var(--space-md);
+                    padding-inline: var(--space-lg);
                     display: flex;
                     align-items: center;
 
                     h2 {
                         line-height: var(--line-height-tight);
-                        margin-bottom: 0;
+                        margin-block-end: 0;
                         --font-size-h2: 2rem;
                     }
                 }
@@ -499,7 +504,8 @@
                     display: flex;
                     flex-direction: column;
                     gap: var(--space-md);
-                    padding: 0 var(--space-lg);
+                    padding-block: 0;
+                    padding-inline: var(--space-lg);
 
                     a {
                         color: var(--link);
@@ -549,7 +555,7 @@
                 --font-size-h3: 3.5rem;
             }
 
-            max-width: clamp(20rem, 55vw, 40rem);
+            max-inline-size: clamp(20rem, 55vw, 40rem);
             margin-inline: auto;
         }
 
@@ -613,11 +619,11 @@
             }
 
             h3 {
-                margin-bottom: var(--feature-card-spacing);
+                margin-block-end: var(--feature-card-spacing);
             }
 
             p {
-                margin-bottom: 0;
+                margin-block-end: 0;
                 text-transform: uppercase;
             }
         }
@@ -659,7 +665,8 @@
     /* Buttons */
     .button {
         display: inline-block;
-        padding: var(--space-sm) var(--space-md);
+        padding-block: var(--space-sm);
+        padding-inline: var(--space-md);
         border-radius: var(--border-radius);
         background-color: var(--button);
         color: var(--button-text);
@@ -682,18 +689,20 @@
     /* Footer */
     footer {
         --content-width: 1200px;
-        padding: var(--space-2xl) var(--space-md);
+        padding-block: var(--space-2xl);
+        padding-inline: var(--space-md);
         background-color: var(--background);
 
         @media (min-width: 800px) {
-            padding: var(--space-2xl) var(--space-xl);
+            padding-block: var(--space-2xl);
+            padding-inline: var(--space-xl);
         }
 
         .footer-content {
             display: grid;
             grid-template-columns: 1fr;
             gap: var(--space-xl);
-            margin-bottom: var(--space-lg);
+            margin-block-end: var(--space-lg);
 
             .footer-navigation {
                 display: grid;
@@ -724,7 +733,7 @@
             p {
                 font-size: var(--font-size-small);
                 color: var(--subtext);
-                margin-bottom: 0;
+                margin-block-end: 0;
             }
         }
 
@@ -736,11 +745,11 @@
 
         input {
             font-size: var(--font-size-body);
-            margin-bottom: var(--space-md);
+            margin-block-end: var(--space-md);
         }
 
         button {
-            width: fit-content;
+            align-self: flex-start;
             border: none;
         }
     }
@@ -755,7 +764,7 @@
         padding-block: var(--space-2xl);
 
         h2 {
-            margin-bottom: var(--space-lg);
+            margin-block-end: var(--space-lg);
         }
     }
 
@@ -772,7 +781,7 @@
 
     /* Query Container */
     .artist-container {
-        min-width: 0;
+        min-inline-size: 0;
 
         @supports (container-type: inline-size) {
             container-type: inline-size;
@@ -798,12 +807,13 @@
             align-items: flex-start;
             justify-content: center;
             gap: var(--space-md);
-            padding: var(--space-xl) var(--space-md);
-            min-width: 0;
+            padding-block: var(--space-xl);
+            padding-inline: var(--space-md);
+            min-inline-size: 0;
 
             h3,
             p {
-                margin-bottom: 0;
+                margin-block-end: 0;
             }
         }
     }
@@ -824,7 +834,7 @@
             align-items: center;
             gap: var(--space-md);
             padding-block: var(--space-sm);
-            border-bottom: 1px solid var(--subtext);
+            border-block-end: 1px solid var(--subtext);
         }
 
         .artist-name {
@@ -837,7 +847,7 @@
         .artist-genre {
             color: var(--subtext);
             font-size: var(--font-size-small);
-            text-align: right;
+            text-align: end;
         }
 
         @media (min-width: 600px) {
@@ -876,12 +886,12 @@
 
     /* Container Query */
     @supports (container-type: inline-size) {
-        @container (min-width: 50rem) {
+        @container (inline-size >=50rem) {
             .artist-card {
                 flex-direction: row;
 
                 img {
-                    width: 50%;
+                    inline-size: 50%;
                     aspect-ratio: 4 / 3;
                 }
 
@@ -902,7 +912,7 @@
                 flex-direction: row;
 
                 img {
-                    width: 50%;
+                    inline-size: 50%;
                     aspect-ratio: 4 / 3;
                 }
 
@@ -961,7 +971,7 @@
 
         h3,
         p {
-            margin-bottom: 0;
+            margin-block-end: 0;
         }
 
         @media (min-width: 800px) {
@@ -1006,8 +1016,8 @@
     }
 
     .container {
-        width: 100%;
-        max-width: var(--content-width);
+        inline-size: 100%;
+        max-inline-size: var(--content-width);
         margin-inline: auto;
     }
 
@@ -1078,7 +1088,8 @@
         .promo-card,
         .artist-info,
         footer {
-            padding: var(--space-sm) 0;
+            padding-block: var(--space-sm);
+            padding-inline: 0;
         }
 
         .feature-cards,
@@ -1092,7 +1103,7 @@
 
             p {
                 font-size: 1.5rem;
-                margin-bottom: 0;
+                margin-block-end: 0;
             }
         }
 
@@ -1108,7 +1119,7 @@
         }
 
         .feature-card a {
-            max-width: none;
+            max-inline-size: none;
             padding: 0;
         }
 
@@ -1126,14 +1137,14 @@
             text-align: left;
 
             p {
-                margin-bottom: 0;
+                margin-block-end: 0;
             }
         }
 
         /* Adjust Footer Spacing */
         .footer-content {
             gap: var(--space-sm);
-            margin-bottom: var(--space-sm);
+            margin-block-end: var(--space-sm);
         }
 
         /* Adjust Artist Cards */
@@ -1152,7 +1163,7 @@
 
         .artist-featured h2,
         .artist-lineup h2 {
-            margin-bottom: var(--space-sm);
+            margin-block-end: var(--space-sm);
         }
 
         /* Left-Align Centered Content */
