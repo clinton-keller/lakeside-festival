@@ -412,7 +412,7 @@
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
         gap: var(--space-lg);
 
-        >.artist-container:nth-child(-n + 3) {
+        >.info-card-container:nth-child(-n + 3) {
             grid-column: 1 / -1;
         }
     }
@@ -455,7 +455,7 @@
         }
     }
 
-    /* Tickets Page */
+    /* Tickets */
     .ticket-section {
         scroll-margin-block-start: calc(var(--header-height) + var(--space-md));
     }
@@ -501,6 +501,54 @@
 
 /* COMPONENTS */
 @layer components {
+
+    #find-your-way {
+        scroll-margin-top: var(--header-height);
+    }
+
+    /* Visit Map */
+    .map-link {
+        display: block;
+        position: relative;
+    }
+
+    .page-visit .visit-map img {
+        inline-size: 100%;
+        aspect-ratio: 1;
+    }
+
+    .map-overlay {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: rgb(0 0 0 / 55%);
+        color: var(--text);
+        font-family: var(--font-heading);
+        font-size: var(--font-size-h3);
+        text-transform: uppercase;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    .map-link:hover .map-overlay,
+    .map-link:focus-visible .map-overlay {
+        opacity: 1;
+    }
+
+    @container (inline-size >=50rem) {
+        .page-visit .visit-map {
+            inline-size: 50%;
+        }
+    }
+
+    @supports not (container-type: inline-size) {
+        @media (min-width: 864px) {
+            .page-visit .visit-map {
+                inline-size: 50%;
+            }
+        }
+    }
 
     /* Animations */
     @keyframes fade-in {
@@ -867,7 +915,7 @@
     }
 
     /* Query Container */
-    .artist-container {
+    .info-card-container {
         min-inline-size: 0;
 
         @supports (container-type: inline-size) {
@@ -875,8 +923,8 @@
         }
     }
 
-    /* Reusable Artist Card */
-    .artist-card {
+    /* Reusable Info Card */
+    .info-card {
         display: flex;
         flex-direction: column;
         background: var(--background);
@@ -888,7 +936,7 @@
             object-fit: cover;
         }
 
-        .artist-info {
+        .info-card-content {
             display: flex;
             flex-direction: column;
             align-items: flex-start;
@@ -969,7 +1017,7 @@
     /* Container Query */
     @supports (container-type: inline-size) {
         @container (inline-size >=50rem) {
-            .artist-card {
+            .info-card {
                 flex-direction: row;
 
                 img {
@@ -977,7 +1025,7 @@
                     aspect-ratio: 4 / 3;
                 }
 
-                .artist-info {
+                .info-card-content {
                     flex: 1;
                     padding: var(--space-xl);
                 }
@@ -989,8 +1037,8 @@
     @supports not (container-type: inline-size) {
         @media (min-width: 864px) {
 
-            .artist-featured .artist-card,
-            .artist-lineup .artist-container:nth-child(-n + 3) .artist-card {
+            .artist-featured .info-card,
+            .artist-lineup .info-card-container:nth-child(-n + 3) .info-card {
                 flex-direction: row;
 
                 img {
@@ -998,7 +1046,7 @@
                     aspect-ratio: 4 / 3;
                 }
 
-                .artist-info {
+                .info-card-content {
                     flex: 1;
                     padding: var(--space-xl);
                 }
@@ -1181,7 +1229,7 @@
         }
 
         body,
-        .artist-card {
+        .info-card {
             color: #000000;
         }
 
@@ -1220,14 +1268,14 @@
         main>section,
         .feature-card,
         .promo-card,
-        .artist-info,
+        .info-card-content,
         footer {
             padding-block: var(--space-sm);
             padding-inline: 0;
         }
 
         .feature-section,
-        .artist-info {
+        .info-card-content {
             gap: 0;
         }
 
@@ -1282,12 +1330,12 @@
         }
 
         /* Adjust Artist Cards */
-        .artist-card img {
+        .info-card img {
             width: 100%;
             height: 400px;
         }
 
-        .artist-lineup .artist-card img {
+        .artist-lineup .info-card img {
             height: 150px;
         }
 
@@ -1312,7 +1360,7 @@
         }
 
         .feature-card,
-        .artist-container,
+        .info-card-container,
         .promo-card,
         .footer-navigation section {
             break-inside: avoid;
