@@ -155,7 +155,7 @@
         /* Base Colors */
         --primary: #b8f34a;
         --background: #000;
-        --surface: #000;
+        --surface: #181818;
         --text: #ffffff;
         --text-dark: #000;
         --subtext: #868686;
@@ -315,25 +315,18 @@
         outline: var(--focus-width) solid var(--focus);
         outline-offset: var(--focus-offset);
     }
+
+    /* Main */
+    main {
+        background-color: var(--background);
+    }
 }
 
 /* LAYOUT */
 @layer layout {
 
-    /* Main */
-    main {
-        background-color: var(--surface);
-    }
-
-    .feature-cards {
-        display: grid;
-        grid-auto-rows: 1fr;
-        gap: var(--space-xl);
-        padding-block: 0;
-    }
-
-    main>section,
-    .feature-card {
+    /* Page Sections */
+    main>section {
         padding-block: var(--space-2xl);
         padding-inline: var(--space-md);
 
@@ -343,6 +336,15 @@
         }
     }
 
+    /* Feature Card Collection */
+    .feature-section {
+        display: grid;
+        grid-auto-rows: 1fr;
+        gap: var(--space-xl);
+        padding-block: 0;
+    }
+
+    /* Promotional Card Collection */
     .promo-container {
         display: flex;
         flex-wrap: wrap;
@@ -354,6 +356,146 @@
         .promo-card {
             flex: 0 1 auto;
         }
+    }
+
+    /* Footer Grids */
+    footer {
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-xl);
+            margin-block-end: var(--space-lg);
+
+            .footer-navigation {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: var(--space-xl);
+
+                @media (min-width: 480px) {
+                    grid-template-columns: repeat(3, 1fr);
+                }
+            }
+
+            .newsletter {
+                grid-column: 1 / -1;
+                justify-self: start;
+            }
+
+            @media (min-width: 700px) {
+                grid-template-columns: repeat(2, 1fr);
+
+                .newsletter {
+                    grid-column: auto;
+                    justify-self: end;
+                }
+            }
+        }
+    }
+
+    /* Artist Sections */
+    #artists {
+        scroll-margin-top: var(--header-height);
+    }
+
+    .artist-featured,
+    .artist-lineup {
+        padding-block: var(--space-2xl);
+
+        h2 {
+            margin-block-end: var(--space-lg);
+        }
+    }
+
+    /* Artist Grid */
+    .artist-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: var(--space-lg);
+
+        >.artist-container:nth-child(-n + 3) {
+            grid-column: 1 / -1;
+        }
+    }
+
+    /* Artist List Section Width */
+    .artist-more {
+        --content-width: 840px;
+    }
+
+    /* Schedule Anchor and Grid */
+    #schedule {
+        scroll-margin-top: var(--header-height);
+    }
+
+    .schedule-grid {
+        display: grid;
+        gap: var(--space-md);
+
+        @media (min-width: 800px) {
+            grid-template-columns: subgrid;
+            column-gap: var(--space-sm);
+            row-gap: 0;
+        }
+    }
+
+    /* Schedule Structure */
+    .schedule {
+        @media (min-width: 800px) {
+            display: grid;
+            grid-template-columns:
+                max-content minmax(min-content, max-content) minmax(min-content, max-content) minmax(min-content, max-content);
+            column-gap: var(--space-sm);
+            justify-content: center;
+
+            >h2,
+            .schedule-headings,
+            .schedule-grid {
+                grid-column: 1 / -1;
+            }
+        }
+    }
+
+    /* Tickets Page */
+    .ticket-section {
+        scroll-margin-block-start: calc(var(--header-height) + var(--space-md));
+    }
+
+    /* Ticket Category Grid */
+    .ticket-category-grid {
+        display: grid;
+        grid-template-columns: min(100%, 40rem);
+        gap: var(--space-lg);
+        justify-content: center;
+
+        @media (min-width: 1000px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    /* Admission Options */
+    .ticket-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+        margin-block-start: var(--space-xl);
+
+        @media (min-width: 600px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    /* Single-Day Passes */
+    #single-day .ticket-grid {
+        @media (min-width: 1000px) {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    /* Full-Festival Pass */
+    #full-festival .ticket-grid {
+        grid-template-columns: 1fr;
+        max-inline-size: 40rem;
+        margin-inline: auto;
     }
 }
 
@@ -444,7 +586,7 @@
                     padding: var(--space-md);
                     margin: calc(-1 * var(--space-md));
                     z-index: 1;
-                    transform: scaleX(1.2);
+                    transform: scale(1.2);
                     font-size: 2rem;
                 }
             }
@@ -480,7 +622,7 @@
                 z-index: 1;
                 width: var(--nav-width);
                 height: 100dvh;
-                background-color: var(--surface);
+                background-color: var(--background);
 
                 @media (min-width: 400px) {
                     border-right: 5px solid var(--border);
@@ -530,8 +672,8 @@
         --hero-image: url("images/hero.jpeg");
     }
 
-    /* Hero */
-    .hero {
+    /* Hero Section */
+    .hero-section {
         min-height: calc(100dvh - var(--header-height));
         background-image:
             linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
@@ -562,7 +704,7 @@
         .button {
             --font-size-body: 1.5rem;
 
-            &:first-child {
+            &:nth-child(2) {
                 display: none;
 
                 @media (min-width: 400px) {
@@ -572,7 +714,7 @@
         }
     }
 
-    .about {
+    .about-section {
         h2 {
             font-family: var(--font-body);
             font-size: var(--font-size-body);
@@ -586,14 +728,16 @@
     }
 
     /* Promotional Paragraphs */
-    .hero p,
-    .about p,
+    .hero-section p,
+    .about-section p,
     .feature-card p {
         text-wrap: balance;
     }
 
     /* Feature Sections */
     .feature-card {
+        padding-block: var(--space-2xl);
+        padding-inline: var(--space-md);
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -605,6 +749,8 @@
         background-repeat: no-repeat;
 
         @media (min-width: 800px) {
+            padding-block: var(--space-3xl);
+            padding-inline: var(--space-xl);
             min-height: 100dvh;
         }
 
@@ -630,8 +776,7 @@
 
         /* Location Feature */
         &.location {
-            background-image:
-                linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
                 url("images/lincoln-park.jpeg");
 
             a {
@@ -641,8 +786,7 @@
 
         /* Lineup Feature */
         &.lineup {
-            background-image:
-                linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
                 url("images/acoustic-guitar.jpeg");
 
             a {
@@ -652,8 +796,7 @@
 
         /* Tickets Feature */
         &.tickets {
-            background-image:
-                linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
                 url("images/crowd.jpeg");
 
             a {
@@ -698,37 +841,6 @@
             padding-inline: var(--space-xl);
         }
 
-        .footer-content {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: var(--space-xl);
-            margin-block-end: var(--space-lg);
-
-            .footer-navigation {
-                display: grid;
-                grid-template-columns: 1fr;
-                gap: var(--space-xl);
-
-                @media (min-width: 480px) {
-                    grid-template-columns: repeat(3, 1fr);
-                }
-            }
-
-            .newsletter {
-                grid-column: 1 / -1;
-                justify-self: start;
-            }
-
-            @media (min-width: 700px) {
-                grid-template-columns: repeat(2, 1fr);
-
-                .newsletter {
-                    grid-column: auto;
-                    justify-self: end;
-                }
-            }
-        }
-
         .footer-bottom {
             p {
                 font-size: var(--font-size-small);
@@ -751,31 +863,6 @@
         button {
             align-self: flex-start;
             border: none;
-        }
-    }
-
-    /* Artist Sections */
-    #artists {
-        scroll-margin-top: var(--header-height);
-    }
-
-    .artist-featured,
-    .artist-lineup {
-        padding-block: var(--space-2xl);
-
-        h2 {
-            margin-block-end: var(--space-lg);
-        }
-    }
-
-    /* Artist Grid */
-    .artist-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-        gap: var(--space-lg);
-
-        >.artist-container:nth-child(-n + 3) {
-            grid-column: 1 / -1;
         }
     }
 
@@ -818,12 +905,7 @@
         }
     }
 
-
     /* Artist Names */
-    .artist-more {
-        --content-width: 840px;
-    }
-
     .artist-list {
         display: grid;
         gap: var(--space-sm);
@@ -924,22 +1006,7 @@
         }
     }
 
-    /* Schedule Grid */
-    #schedule {
-        scroll-margin-top: var(--header-height);
-    }
-
-    .schedule-grid {
-        display: grid;
-        gap: var(--space-md);
-
-        @media (min-width: 800px) {
-            grid-template-columns: subgrid;
-            column-gap: var(--space-sm);
-            row-gap: 0;
-        }
-    }
-
+    /* Schedule Headings */
     .schedule-headings {
         display: none;
 
@@ -956,12 +1023,13 @@
         }
     }
 
+    /* Schedule Entries */
     .schedule-item {
         display: grid;
         grid-template-columns: 1fr;
         gap: var(--space-sm);
         padding: var(--space-md);
-        background-color: #181818;
+        background-color: var(--surface);
 
         .schedule-time {
             color: var(--primary);
@@ -981,19 +1049,9 @@
         }
     }
 
+    /* Schedule Desktop Cell Padding */
     .schedule {
         @media (min-width: 800px) {
-            display: grid;
-            grid-template-columns:
-                max-content minmax(min-content, max-content) minmax(min-content, max-content) minmax(min-content, max-content);
-            column-gap: var(--space-sm);
-            justify-content: center;
-
-            >h2,
-            .schedule-headings,
-            .schedule-grid {
-                grid-column: 1 / -1;
-            }
 
             .schedule-headings,
             .schedule-item {
@@ -1003,6 +1061,82 @@
             .schedule-headings>*,
             .schedule-item>* {
                 padding: var(--space-md);
+            }
+        }
+    }
+
+    /* Ticket Category Cards */
+    .ticket-category-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-sm);
+        padding: var(--space-xl);
+        border: var(--border-width) solid #383838;
+        border-radius: var(--border-radius);
+        background-color: var(--surface);
+    }
+
+    /* Ticket Cards */
+    .ticket-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-md);
+        padding: var(--space-xl);
+        border: var(--border-width) solid #383838;
+        border-block-start: 3px solid var(--primary);
+        border-radius: var(--border-radius);
+        background-color: var(--surface);
+
+        .ticket-price {
+            margin-block-start: auto;
+            color: var(--primary);
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+        }
+
+        .ticket-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+            padding-inline-start: var(--space-lg);
+            list-style: disc;
+        }
+    }
+
+    /* VIP Cards */
+    #vip .ticket-card {
+        border-block-start-color: var(--accent-cyan);
+
+        h3 {
+            white-space: nowrap;
+        }
+
+        /* VIP Day Selection */
+        .ticket-days {
+            inline-size: 100%;
+
+            summary {
+                cursor: pointer;
+                color: var(--primary);
+                font-family: var(--font-heading);
+                text-transform: uppercase;
+            }
+
+            ul {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--space-sm);
+                margin-block-start: var(--space-md);
+            }
+
+            a {
+                display: block;
+                padding: var(--space-sm);
+                background-color: #292929;
+                text-align: center;
+                white-space: nowrap;
             }
         }
     }
@@ -1076,7 +1210,7 @@
 
         /* Reset Section Heights */
         header,
-        .hero,
+        .hero-section,
         .feature-card {
             height: auto;
             min-height: 0;
@@ -1092,13 +1226,13 @@
             padding-inline: 0;
         }
 
-        .feature-cards,
+        .feature-section,
         .artist-info {
             gap: 0;
         }
 
         /* Adjust About Section */
-        .about {
+        .about-section {
             padding-block: 0;
 
             p {
@@ -1108,12 +1242,12 @@
         }
 
         /* Adjust Feature Sections */
-        .hero,
+        .hero-section,
         .feature-card {
             justify-content: flex-start;
         }
 
-        .hero h3,
+        .hero-section h3,
         .feature-card a {
             margin-inline: 0;
         }
