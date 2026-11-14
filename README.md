@@ -4,7 +4,7 @@ A responsive, multi-page website for a fictional community music festival.
 
 ## Development Log
 
-### October 31 - November 1, 2026
+### October 31–November 1, 2026
 
 - Created the initial HTML structure and CSS styles for the homepage.
 - Refactored the HTML and CSS architecture.
@@ -50,16 +50,33 @@ A responsive, multi-page website for a fictional community music festival.
 - Created the Visit page and added its styles.
 - Refactored shared card classes.
 
+### November 13–14, 2026
+
+- Added optimized images in multiple sizes and WebP format.
+- Created the responsive FAQ page and updated site navigation.
+- Added Google Fonts and a favicon across HTML pages.
+- Implemented responsive images with `srcset`, `sizes`, and dimensions.
+- Added lazy loading and asynchronous image decoding.
+- Refined shared CSS styles and hover effects.
+- Updated external Visit page links to open in new tabs.
+
 ## Development Notes
 
 The project has been developed incrementally, with commits documenting changes to individual pages, shared CSS, images, and documentation.
 
-The website currently includes five pages:
+The website currently includes six pages:
 
 - Home
 - Lineup
 - Schedule
 - Tickets
 - Visit
+- FAQ
 
-Additional pages and improvements are planned as development continues.
+### Favicon Attribution
+
+This favicon was generated using the following font:
+
+- Font Title: Fascinate
+- Font Source: [Google Fonts](https://fonts.gstatic.com/s/fascinate/v23/z7NWdRrufC8XJK0IIEli1LbQRPyNrw.ttf)
+- Text to Favicon Generator: [favicon.io](https://favicon.io/favicon-generator/)
