@@ -2,7 +2,6 @@
 
 /* IMPORTED FONTS */
 /* Fascinate, Anton, and Inter from Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Fascinate&family=Inter:wght@100..900&display=swap');
 
 /* CASCADE LAYERS */
 @layer reset, base, layout, components, utilities, overrides;
@@ -154,8 +153,8 @@
     :root {
         /* Base Colors */
         --primary: #b8f34a;
-        --background: #000;
-        --surface: #181818;
+        --background: #000000;
+        --surface: color-mix(in srgb, var(--background) 90.6%, white);
         --text: #ffffff;
         --text-dark: #000;
         --subtext: #868686;
@@ -167,13 +166,14 @@
 
         /* Buttons and Links */
         --button: var(--primary);
-        --button-hover: #a3dc36;
+        --button-hover: color-mix(in srgb, var(--button) 90.6%, rgb(0, 0, 0));
         --button-text: #000;
         --link: #ffffff;
         --link-hover: var(--primary);
 
         /* Borders and Focus */
         --border: var(--primary);
+        --card-border: color-mix(in srgb, var(--surface) 90.6%, white);
         --focus: #ffffff;
 
         /* Font Families */
@@ -458,6 +458,10 @@
     /* Tickets */
     .ticket-section {
         scroll-margin-block-start: calc(var(--header-height) + var(--space-md));
+
+        h2 {
+            margin-bottom: var(--space-md);
+        }
     }
 
     /* Ticket Category Grid */
@@ -547,6 +551,12 @@
             .page-visit .visit-map {
                 inline-size: 50%;
             }
+        }
+    }
+
+    .info-card-faq {
+        p {
+            max-inline-size: 40rem;
         }
     }
 
@@ -717,7 +727,19 @@
 
     /* Page Hero Images */
     .page-home {
-        --hero-image: url("images/hero.jpeg");
+        --hero-image: url("images/optomized/hero-400.webp");
+
+        @media (min-width: 400px) {
+            --hero-image: url("images/optomized/hero-800.webp");
+        }
+
+        @media (min-width: 800px) {
+            --hero-image: url("images/optomized/hero-1200.webp");
+        }
+
+        @media (min-width: 1280px) {
+            --hero-image: url("images/optomized/hero-1600.webp");
+        }
     }
 
     /* Hero Section */
@@ -729,7 +751,7 @@
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
-        background-color: #000;
+        background-color: var(--background);
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -792,6 +814,9 @@
         --feature-card-spacing: var(--space-md);
         text-align: center;
         min-height: 60dvh;
+        background-image:
+            linear-gradient(rgb(0 0 0 / 40%), rgb(0 0 0 / 40%)),
+            var(--feature-image);
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
@@ -807,6 +832,7 @@
             padding: var(--space-lg);
             color: var(--text-dark);
             transition: filter 0.2s ease;
+            border-radius: var(--border-radius);
 
             &:hover {
                 filter: brightness(0.9);
@@ -824,8 +850,19 @@
 
         /* Location Feature */
         &.location {
-            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-                url("images/lincoln-park.jpeg");
+            --feature-image: url("images/optomized/lincoln-park-400.webp");
+
+            @media (min-width: 400px) {
+                --feature-image: url("images/optomized/lincoln-park-800.webp");
+            }
+
+            @media (min-width: 800px) {
+                --feature-image: url("images/optomized/lincoln-park-1200.webp");
+            }
+
+            @media (min-width: 1280px) {
+                --feature-image: url("images/optomized/lincoln-park-1600.webp");
+            }
 
             a {
                 background-color: var(--accent-turquoise);
@@ -834,8 +871,19 @@
 
         /* Lineup Feature */
         &.lineup {
-            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-                url("images/acoustic-guitar.jpeg");
+            --feature-image: url("images/optomized/acoustic-guitar-400.webp");
+
+            @media (min-width: 400px) {
+                --feature-image: url("images/optomized/acoustic-guitar-800.webp");
+            }
+
+            @media (min-width: 800px) {
+                --feature-image: url("images/optomized/acoustic-guitar-1200.webp");
+            }
+
+            @media (min-width: 1280px) {
+                --feature-image: url("images/optomized/acoustic-guitar-1600.webp");
+            }
 
             a {
                 background-color: var(--accent-coral);
@@ -844,8 +892,19 @@
 
         /* Tickets Feature */
         &.tickets {
-            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-                url("images/crowd.jpeg");
+            --feature-image: url("images/optomized/crowd-400.webp");
+
+            @media (min-width: 400px) {
+                --feature-image: url("images/optomized/crowd-800.webp");
+            }
+
+            @media (min-width: 800px) {
+                --feature-image: url("images/optomized/crowd-1200.webp");
+            }
+
+            @media (min-width: 1280px) {
+                --feature-image: url("images/optomized/crowd-1600.webp");
+            }
 
             a {
                 background-color: var(--accent-cyan);
@@ -932,6 +991,8 @@
 
         img {
             display: block;
+            inline-size: 100%;
+            block-size: auto;
             aspect-ratio: 3 / 2;
             object-fit: cover;
         }
@@ -1120,7 +1181,7 @@
         align-items: center;
         gap: var(--space-sm);
         padding: var(--space-xl);
-        border: var(--border-width) solid #383838;
+        border: var(--border-width) solid var(--card-border);
         border-radius: var(--border-radius);
         background-color: var(--surface);
     }
@@ -1185,6 +1246,33 @@
                 background-color: #292929;
                 text-align: center;
                 white-space: nowrap;
+            }
+        }
+    }
+
+    /* FAQ Sections */
+    .page-faq {
+
+        .container {
+            --content-width: 800px;
+
+            h2 {
+                margin-block-end: var(--space-xl);
+            }
+
+            details {
+                padding-block: var(--space-md);
+                border-block-end: 1px solid var(--subtext);
+
+                summary {
+                    cursor: pointer;
+                    font-weight: 600;
+                }
+
+                p {
+                    margin-block-start: var(--space-md);
+                    margin-block-end: 0;
+                }
             }
         }
     }

@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lakeside Music Festival - Visit</title>
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Fascinate&family=Inter:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="page-visit">
@@ -22,7 +30,7 @@
             <li><a href="schedule.html">Schedule</a></li>
             <li><a href="tickets.html">Tickets</a></li>
             <li><a href="visit.html" aria-current="page">Visit</a></li>
-            <li><a href="get-involved.html">Get Involved</a></li>
+            <li><a href="faq.html">FAQ</a></li>
           </ul>
         </nav>
       </details>
@@ -48,10 +56,16 @@
               <a
                 class="map-link"
                 href="https://www.openstreetmap.org/#map=14/41.9250/-87.6350"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="View Lincoln Park on OpenStreetMap"
               >
                 <img
-                  src="images/lincoln-park-map.png"
+                  src="images/optomized/lincoln-park-map.png"
+                  width="499"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
                   alt="Map of Lincoln Park and Chicago's Lake Michigan shoreline"
                 />
                 <span class="map-overlay" aria-hidden="true">See preview</span>
@@ -73,8 +87,11 @@
               <a
                 href="https://www.openstreetmap.org/#map=14/41.9250/-87.6350"
                 class="button"
-                >View Map</a
+                target="_blank"
+                rel="noopener noreferrer"
               >
+                View Map
+              </a>
             </div>
           </article>
         </div>
@@ -91,11 +108,29 @@
                 possible. Festival-specific transportation details will be
                 announced closer to the event.
               </p>
+              <a
+                href="https://www.lincolnparkchamber.com/explore/maps-and-guides/driving-and-parking/"
+                class="button"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Driving &amp; Parking
+              </a>
             </div>
             <figure class="visit-map">
               <img
-                src="images/lincoln-park-area.jpeg"
-                alt="Train passing through the city"
+                src="images/optomized/lincoln-park-area-1200.webp"
+                srcset="
+                  images/optomized/lincoln-park-area-400.webp   400w,
+                  images/optomized/lincoln-park-area-800.webp   800w,
+                  images/optomized/lincoln-park-area-1200.webp 1200w
+                "
+                sizes="(min-width: 800px) 50vw, 100vw"
+                width="1200"
+                height="855"
+                loading="lazy"
+                decoding="async"
+                alt="Elevated train traveling through a Chicago neighborhood"
               />
             </figure>
           </article>
@@ -103,17 +138,15 @@
       </section>
       <section class="container">
         <div class="info-card-container">
-          <article class="info-card">
+          <article class="info-card info-card-faq">
             <div class="info-card-content">
               <h2>Before You Go</h2>
               <p>
-                Have questions about Lakeside Music Festival? Find answers to
-                common questions about tickets, transportation, festival
-                policies, and more on our FAQ page.
+                Have questions about Lakeside Music Festival? Find answers about
+                tickets, transportation, festival policies, and more on our FAQ
+                page.
               </p>
-              <div>
-                <a href="faq.html" class="button">View FAQs</a>
-              </div>
+              <a href="faq.html" class="button">View FAQs</a>
             </div>
           </article>
         </div>
@@ -139,7 +172,7 @@
             <h3>Explore</h3>
             <ul>
               <li><a href="visit.html">Visit</a></li>
-              <li><a href="get-involved.html">Get Involved</a></li>
+              <li><a href="faq.html">FAQ</a></li>
             </ul>
           </section>
 
