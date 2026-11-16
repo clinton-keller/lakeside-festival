@@ -177,7 +177,7 @@
         --focus: #ffffff;
 
         /* Font Families */
-        --font-accent: "Fascinate", cursive;
+        --font-accent: "Limelight", sans-serif;
         --font-heading: "Anton", sans-serif;
         --font-body: "Inter", sans-serif;
 
@@ -249,6 +249,10 @@
         box-sizing: border-box;
     }
 
+    html {
+        scrollbar-gutter: stable;
+    }
+
     /* Body */
     body {
         background-color: var(--background);
@@ -274,14 +278,10 @@
     }
 
     h1 {
+        margin-block-start: 6px;
         font-family: var(--font-accent);
         font-size: var(--font-size-h1);
         line-height: var(--line-height-tight);
-        transform: scaleX(0.75);
-
-        @media (min-width:480px) {
-            transform: scaleX(1);
-        }
     }
 
     h2,
@@ -579,7 +579,7 @@
     @keyframes scale-in {
         from {
             opacity: 0;
-            transform: scale(0.95);
+            transform: scale(1);
         }
 
         to {
@@ -631,9 +631,16 @@
         /* Navigation */
         .mobile-menu {
             /* Preserve header layout when summary becomes fixed */
-            width: 2rem;
+            width: 44px;
+            order: 1;
+
+            @media (min-width:480px) {
+                order: 0;
+            }
 
             summary {
+                min-width: 44px;
+                min-height: 44px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -643,13 +650,13 @@
                     display: none;
                 }
 
-                span {
-                    line-height: 1;
-                    padding: var(--space-md);
-                    margin: calc(-1 * var(--space-md));
-                    z-index: 1;
-                    transform: scale(1.2);
-                    font-size: 2rem;
+                img {
+                    width: 2rem;
+                    height: 2rem;
+                }
+
+                .close-icon {
+                    display: none;
                 }
             }
 
@@ -657,7 +664,7 @@
                 summary {
                     position: fixed;
                     top: calc(var(--header-height) / 2);
-                    left: calc(var(--nav-width) - var(--space-lg));
+                    left: calc(var(--nav-width) - var(--space-md));
                     transform: translate(-100%, -50%);
                     z-index: 2;
 
@@ -665,14 +672,12 @@
                         left: calc(var(--nav-width) - var(--space-xl));
                     }
 
-                    span {
-                        font-size: 0;
-                        padding: var(--space-md);
+                    .menu-icon {
+                        display: none;
+                    }
 
-                        &::after {
-                            content: "✕";
-                            font-size: 2rem;
-                        }
+                    .close-icon {
+                        display: block;
                     }
                 }
             }
@@ -754,16 +759,22 @@
     /* Hero Section */
     .hero-section {
         min-height: calc(100dvh - var(--header-height));
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
         background-image:
-            linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+            linear-gradient(rgba(0, 0, 0, 0),
+                rgba(0, 0, 0, 1)),
             var(--hero-image);
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
         background-color: var(--background);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
+
+        /* Secondary Page Heroes */
+        body:not(.page-home) & {
+            min-height: 0;
+        }
 
         h2 {
             @media (min-width: 800px) {
@@ -775,22 +786,16 @@
             @media (min-width: 800px) {
                 --font-size-h3: 3.5rem;
             }
+        }
 
-            max-inline-size: clamp(20rem, 55vw, 40rem);
+
+        h2,
+        h3,
+        p {
+            max-inline-size: min(100%, 60rem);
             margin-inline: auto;
         }
 
-        .button {
-            --font-size-body: 1.5rem;
-
-            &:nth-child(2) {
-                display: none;
-
-                @media (min-width: 400px) {
-                    display: inline-block;
-                }
-            }
-        }
     }
 
     .about-section {
@@ -802,8 +807,13 @@
 
         p {
             font-family: var(--font-heading);
-            font-size: var(--font-size-h2);
+            font-size: var(--font-size-h3);
+
+            @media (min-width:480px) {
+                font-size: var(--font-size-h2);
+            }
         }
+
     }
 
     /* Promotional Paragraphs */
@@ -824,7 +834,7 @@
         text-align: center;
         min-height: 60dvh;
         background-image:
-            linear-gradient(rgb(0 0 0 / 40%), rgb(0 0 0 / 40%)),
+            linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%)),
             var(--feature-image);
         background-size: cover;
         background-position: center;
@@ -833,7 +843,7 @@
         @media (min-width: 800px) {
             padding-block: var(--space-3xl);
             padding-inline: var(--space-xl);
-            min-height: 100dvh;
+            min-height: 80dvh;
         }
 
         a {
@@ -993,6 +1003,7 @@
 
     /* Reusable Info Card */
     .info-card {
+        container-type: inline-size;
         display: flex;
         flex-direction: column;
         background: var(--background);
@@ -1015,10 +1026,17 @@
             padding-block: var(--space-xl);
             padding-inline: var(--space-md);
             min-inline-size: 0;
+            background: linear-gradient(to bottom, var(--surface), var(--background));
 
             h3,
             p {
                 margin-block-end: 0;
+            }
+        }
+
+        @container (min-width: 50rem) {
+            .info-card-content {
+                background: linear-gradient(to right, var(--surface), var(--background));
             }
         }
     }
@@ -1261,6 +1279,16 @@
 
     /* FAQ Sections */
     .page-faq {
+        .hero-section {
+
+            h2,
+            h3,
+            p {
+                max-inline-size: 50rem;
+                margin-inline: auto;
+            }
+
+        }
 
         .container {
             --content-width: 800px;
