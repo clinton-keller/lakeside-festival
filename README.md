@@ -65,7 +65,15 @@ A responsive, multi-page website for a fictional community music festival.
 - Add FAQ page and improve media loading.
 - Improve mobile navigation and heading typography.
 - Refine header navigation, hero sections, and responsive styling.
-- Improve newsletter form accessibility.
+
+### November 21, 2026
+
+- Improved newsletter form accessibility and email autocomplete.
+- Added skip-to-content links across all pages.
+- Prevented background keyboard interaction when navigation is open.
+- Added accessible stage and genre labels to schedule entries.
+- Underlined inline FAQ links for better visual distinction.
+- Completed automated and manual accessibility testing.
 
 ## Development Notes
 
