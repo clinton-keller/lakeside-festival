@@ -50,7 +50,7 @@ A responsive, multi-page website for a fictional community music festival.
 - Created the Visit page and added its styles.
 - Refactored shared card classes.
 
-### November 13–14, 2026
+### November 13-14, 2026
 
 - Added optimized images in multiple sizes and WebP format.
 - Created the responsive FAQ page and updated site navigation.
@@ -59,6 +59,13 @@ A responsive, multi-page website for a fictional community music festival.
 - Added lazy loading and asynchronous image decoding.
 - Refined shared CSS styles and hover effects.
 - Updated external Visit page links to open in new tabs.
+
+### November 15, 2026
+
+- Add FAQ page and improve media loading.
+- Improve mobile navigation and heading typography.
+- Refine header navigation, hero sections, and responsive styling.
+- Improve newsletter form accessibility.
 
 ## Development Notes
 
