@@ -1,7 +1,7 @@
 /* CSS BY CLINTON KELLER */
 
 /* IMPORTED FONTS */
-/* Fascinate, Anton, and Inter from Google Fonts */
+/* Limelight, Anton, and Inter from Google Fonts */
 
 /* CASCADE LAYERS */
 @layer reset, base, layout, components, utilities, overrides;
@@ -264,6 +264,13 @@
 
         &:has(.mobile-menu[open]) {
             overflow: hidden;
+
+            /* Prevent interaction with background content */
+            >main,
+            >footer,
+            >header> :not(.mobile-menu) {
+                interactivity: inert;
+            }
         }
     }
 
@@ -323,6 +330,7 @@
     /* Main */
     main {
         background-color: var(--background);
+        scroll-margin-block-start: var(--header-height);
     }
 }
 
@@ -1279,6 +1287,11 @@
 
     /* FAQ Sections */
     .page-faq {
+        main p a {
+            text-decoration: underline;
+            text-underline-offset: 0.15em;
+        }
+
         .hero-section {
 
             h2,
@@ -1317,6 +1330,21 @@
 
 /* UTILITIES */
 @layer utilities {
+
+    .skip-link {
+        position: fixed;
+        inset-block-start: 0;
+        inset-inline-start: var(--space-md);
+        z-index: 3;
+        padding: var(--space-md);
+        background-color: var(--background);
+        color: var(--text);
+        transform: translateY(-150%);
+
+        &:focus {
+            transform: translateY(var(--space-md));
+        }
+    }
 
     .text-center {
         text-align: center;
