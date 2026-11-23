@@ -157,13 +157,12 @@
         --surface: color-mix(in srgb, var(--background) 90.6%, white);
         --text: #ffffff;
         --text-dark: #000;
-        --subtext: #868686;
+        --subtext: #999999;
 
         /* Accent Colors */
         --accent-cyan: #00b8f0;
         --accent-turquoise: #00c5d4;
-        --accent-coral: #ff5448;
-
+        --accent-coral: #ff6055;
         /* Buttons and Links */
         --button: var(--primary);
         --button-hover: color-mix(in srgb, var(--button) 90.6%, rgb(0, 0, 0));
@@ -192,10 +191,10 @@
             --font-size-h1: 3rem;
         }
 
-        --font-size-h2: 3rem;
+        --font-size-h2: 3.5rem;
 
         @media (min-width: 800px) {
-            --font-size-h2: 3.5rem;
+            --font-size-h2: 4rem;
         }
 
         --font-size-h3: 2rem;
