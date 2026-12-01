@@ -337,7 +337,8 @@
 @layer layout {
 
     /* Page Sections */
-    main>section {
+    main>section,
+    main>.info-card-container {
         padding-block: var(--space-2xl);
         padding-inline: var(--space-md);
 
@@ -1408,6 +1409,7 @@
 
         /* Adjust Section Spacing */
         main>section,
+        main>.info-card-container,
         .feature-card,
         .promo-card,
         .info-card-content,
