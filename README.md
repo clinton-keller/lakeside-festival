@@ -50,7 +50,7 @@ A responsive, multi-page website for a fictional community music festival.
 - Created the Visit page and added its styles.
 - Refactored shared card classes.
 
-### November 13-14, 2026
+### November 13–14, 2026
 
 - Added optimized images in multiple sizes and WebP format.
 - Created the responsive FAQ page and updated site navigation.
@@ -62,9 +62,9 @@ A responsive, multi-page website for a fictional community music festival.
 
 ### November 15, 2026
 
-- Add FAQ page and improve media loading.
-- Improve mobile navigation and heading typography.
-- Refine header navigation, hero sections, and responsive styling.
+- Added FAQ page and improved media loading.
+- Improved mobile navigation and heading typography.
+- Refined header navigation, hero sections, and responsive styling.
 
 ### November 21, 2026
 
@@ -74,6 +74,20 @@ A responsive, multi-page website for a fictional community music festival.
 - Added accessible stage and genre labels to schedule entries.
 - Underlined inline FAQ links for better visual distinction.
 - Completed automated and manual accessibility testing.
+
+### November 29, 2026
+
+- Added homepage metadata and JSON-LD structured data.
+- Updated homepage content and headings.
+- Refined responsive typography, header spacing, and artist list styling.
+- Added scroll-driven animations with reduced-motion support.
+
+### November 30, 2026
+
+- Added unique meta descriptions and canonical URLs across all pages.
+- Refined homepage Open Graph metadata.
+- Enhanced social sharing metadata and preview image configuration.
+- Simplified Visit page markup and restored spacing.
 
 ## Development Notes
 
