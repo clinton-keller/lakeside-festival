@@ -89,6 +89,13 @@ A responsive, multi-page website for a fictional community music festival.
 - Enhanced social sharing metadata and preview image configuration.
 - Simplified Visit page markup and restored spacing.
 
+### December 2, 2026
+
+- Optimized homepage hero image loading with responsive preloads.
+- Improved newsletter form accessibility and added email autocomplete.
+- Updated the homepage ticket availability headline.
+- Completed release testing and browser compatibility checks.
+
 ## Development Notes
 
 The project has been developed incrementally, with commits documenting changes to individual pages, shared CSS, images, and documentation.
