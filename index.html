@@ -4,6 +4,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- Responsive Hero Image Preload -->
+    <link
+      rel="preload"
+      as="image"
+      href="images/optomized/hero-400.webp"
+      media="(width &lt; 400px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="images/optomized/hero-800.webp"
+      media="(400px &lt;= width &lt; 800px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="images/optomized/hero-1200.webp"
+      media="(800px &lt;= width &lt; 1280px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="images/optomized/hero-1600.webp"
+      media="(width >= 1280px)"
+      fetchpriority="high"
+    />
+
     <!-- Page Metadata -->
     <title>Lakeside Music Festival</title>
     <meta
