@@ -96,6 +96,12 @@ A responsive, multi-page website for a fictional community music festival.
 - Updated the homepage ticket availability headline.
 - Completed release testing and browser compatibility checks.
 
+### December 4, 2026
+
+- Optimized image loading on the Lineup and Visit pages.
+- Converted the location map to WebP and corrected its dimensions.
+- Completed final performance testing across all six pages.
+
 ## Development Notes
 
 The project has been developed incrementally, with commits documenting changes to individual pages, shared CSS, images, and documentation.
@@ -109,10 +115,9 @@ The website currently includes six pages:
 - Visit
 - FAQ
 
-### Favicon Attribution
+## Asset Credits
 
-This favicon was generated using the following font:
-
-- Font Title: Fascinate
-- Font Source: [Google Fonts](https://fonts.gstatic.com/s/fascinate/v23/z7NWdRrufC8XJK0IIEli1LbQRPyNrw.ttf)
-- Text to Favicon Generator: [favicon.io](https://favicon.io/favicon-generator/)
+- **Photography:** [Adobe Stock](https://stock.adobe.com/) — Education License.
+- **Map:** [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+- **Typography:** [Google Fonts](https://fonts.google.com/) — Limelight, Anton, and Inter.
+- **Favicon:** Fascinate typeface, generated using [favicon.io](https://favicon.io/favicon-generator/).
