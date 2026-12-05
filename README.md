@@ -101,6 +101,7 @@ A responsive, multi-page website for a fictional community music festival.
 - Optimized image loading on the Lineup and Visit pages.
 - Converted the location map to WebP and corrected its dimensions.
 - Completed final performance testing across all six pages.
+- Fixed anchor scroll offsets for FAQ and Visit pages.
 
 ## Development Notes
 
