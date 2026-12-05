@@ -518,8 +518,10 @@
 /* COMPONENTS */
 @layer components {
 
-    #find-your-way {
-        scroll-margin-top: var(--header-height);
+    /* Anchor scroll offsets */
+    #find-your-way,
+    #faq {
+        scroll-margin-block-start: var(--header-height);
     }
 
     /* Visit Map */
