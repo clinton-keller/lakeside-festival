@@ -801,7 +801,7 @@
         h2,
         h3,
         p {
-            max-inline-size: min(100%, 60rem);
+            max-inline-size: min(100%, 40rem);
             margin-inline: auto;
         }
 
