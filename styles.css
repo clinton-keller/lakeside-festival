@@ -787,7 +787,7 @@
 
         h2 {
             @media (min-width: 800px) {
-                --font-size-h2: 5rem;
+                --font-size-h2: 4.5rem;
             }
         }
 
@@ -801,7 +801,7 @@
         h2,
         h3,
         p {
-            max-inline-size: min(100%, 40rem);
+            max-inline-size: min(100%, 42rem);
             margin-inline: auto;
         }
 
